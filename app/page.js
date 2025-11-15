@@ -1,0 +1,34 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
+
+export default function Home() {
+  const { currentUser } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (currentUser) {
+      if (currentUser.role === "admin") {
+        router.push("/dashboard/admin");
+      } else if (currentUser.role === "manager") {
+        router.push("/dashboard/manager");
+      } else {
+        router.push("/dashboard/sales");
+      }
+    } else {
+      router.push("/login");
+    }
+  }, [currentUser, router]);
+
+  return (
+    <div className="flex items-center justify-center min-h-screen">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+        <p className="mt-4 text-gray-600">Loading...</p>
+      </div>
+    </div>
+  );
+}
+
